@@ -1,0 +1,449 @@
+/* --- VARIABLES DE COLOR --- */
+:root {
+    --bg-dark: #0f172a;           /* Fondo principal más profundo */
+    --bg-sidebar: #1e293b;        /* Sidebar */
+    --bg-card: #1e293b;           /* Fondo de tarjetas y formularios */
+    --accent: #3b82f6;            /* Azul principal moderno */
+    --accent-hover: #2563eb;
+    --text-main: #f8fafc;         /* Blanco roto para vista */
+    --text-muted: #94a3b8;        /* Texto secundario */
+    --border: rgba(255, 255, 255, 0.1);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+/* --- ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR MODERNA --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--bg-sidebar);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    height: 100vh;
+}
+
+.sidebar-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-menu button {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    text-align: left;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-menu button i {
+    font-size: 1.1rem;
+}
+
+.sidebar-menu button:hover {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--text-main);
+}
+
+.sidebar-menu button.active {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+    margin-left: 280px;
+    flex: 1;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el bloque de contenido */
+}
+
+.section-active, .section-hidden {
+    width: 100%;
+    max-width: 1400px; /* Aumentamos un poco el ancho */
+}
+/* --- FORMULARIOS --- */
+.form-container {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    background: var(--bg-dark);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+/* --- BOTONES --- */
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* --- TABLAS MODERNAS --- */
+.tabla-registros-wrapper {
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* --- BADGES / ESTADOS --- */
+.estado-a-tiempo, .estado-novedad, .estado-novedad-leve {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.estado-a-tiempo {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.estado-novedad {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+}
+
+/* --- MODAL DETALLES --- */
+.modal-detalles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    width: 90%;
+    max-width: 600px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 2rem;
+}
+
+/* --- ESTADOS OCULTOS --- */
+.section-hidden { display: none; }
+.section-active { display: block; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar { width: 80px; padding: 1rem; }
+    .sidebar span, .sidebar-title span { display: none; }
+    .main-content { margin-left: 80px; }
+    .form-row { grid-template-columns: 1fr; }
+}
+/* --- MEJORA DE BOTONES EN TABLAS --- */
+.btn-ver-detalles {
+    background: rgba(59, 130, 246, 0.1); /* Azul muy suave de fondo */
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-ver-detalles:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+/* --- MEJORA DEL MODAL DE DETALLES --- */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+}
+
+.modal-header h3 {
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.btn-cerrar-modal {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.btn-cerrar-modal:hover {
+    background: var(--danger);
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* Estilo para la lista de evidencias dentro del modal */
+.modal-body h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+}
+
+.modal-body ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-body li {
+    background: rgba(255, 255, 255, 0.03);
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.modal-body li strong {
+    color: var(--text-main);
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.stat-card i {
+    font-size: 2rem;
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.1);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.2;
+}
+
+.empty-state h3 {
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+/* 1. Contenedor de la tabla con Scroll Interno */
+.tabla-registros-wrapper {
+    max-height: 500px; /* Altura máxima antes de mostrar scroll */
+    overflow-y: auto;  /* Scroll vertical */
+    overflow-x: auto;  /* Scroll horizontal por si hay muchas columnas */
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-top: 1rem;
+    position: relative;
+}
+
+/* 2. Encabezado FIJO (Sticky Header) */
+table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #1e293b; /* Debe ser un color sólido (tu var --bg-card) */
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4); /* Sombra para separar del contenido */
+}
+
+/* 3. Personalización de la barra de scroll (Estilo Moderno) */
+.tabla-registros-wrapper::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.tabla-registros-wrapper::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+    border-radius: 0 16px 16px 0;
+}
+
+.tabla-registros-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.3); /* Azul transparente */
+    border-radius: 10px;
+    border: 2px solid var(--bg-dark);
+}
+
+.tabla-registros-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--accent); /* Azul sólido al pasar el mouse */
+}

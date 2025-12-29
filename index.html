@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoreo Rutas - Excesos de Velocidad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> <!-- Enlaza el CSS compartido o específico -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Sidebar para navegación -->
+    <aside class="sidebar">
+        <h1 class="sidebar-title">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Monitoreo Excesos Velocidad</span>
+        </h1>
+        <ul class="sidebar-menu">
+            <li><button id="nav-registro-vel" class="active">
+                <i class="fas fa-plus-circle"></i>
+                <span>Registrar Exceso</span>
+            </button></li>
+            <li><button id="nav-registros-vel">
+                <i class="fas fa-list"></i>
+                <span>Lista de Excesos</span>
+            </button></li>
+            <li><button id="nav-informe-adv-vel">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Advertencias Conductores</span>
+            </button></li>
+            <li><button id="nav-informe-desc-vel">
+                <i class="fas fa-file-alt"></i>
+                <span>Conductores a Descargos</span>
+            </button></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Sección Registro de Exceso de Velocidad -->
+        <section id="section-registro-vel" class="section-active">
+            <h1 class="section-title">
+                <i class="fas fa-plus-circle"></i>
+                Registrar Exceso de Velocidad
+            </h1>
+            <form id="formExcesoVelocidad" class="form-container">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha_registro_vel"><i class="fas fa-calendar"></i> Fecha del Evento:</label>
+                        <input type="date" id="fecha_registro_vel" name="fecha_registro_vel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="conductor_id_vel"><i class="fas fa-user"></i> Nombre del Conductor:</label>
+                        <select id="conductor_id_vel" name="conductor_id_vel" required>
+                            <option value="">-- Cargando... --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehiculo_id_vel"><i class="fas fa-truck"></i> Número Interno del Vehículo:</label>
+                        <select id="vehiculo_id_vel" name="vehiculo_id_vel" required>
+                            <option value="">-- Cargando... --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ruta_vel"><i class="fas fa-road"></i> Ruta:</label>
+                        <input type="text" id="ruta_vel" name="ruta_vel" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="velocidad_max_permitida"><i class="fas fa-tachometer-alt"></i> Velocidad Máxima Permitida (km/h):</label>
+                        <input type="number" id="velocidad_max_permitida" name="velocidad_max_permitida" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="velocidad_alcanzada"><i class="fas fa-tachometer-alt"></i> Velocidad Alcanzada (km/h):</label>
+                        <input type="number" id="velocidad_alcanzada" name="velocidad_alcanzada" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="lugar"><i class="fas fa-map-marker-alt"></i> Lugar del Exceso:</label>
+                    <input type="text" id="lugar" name="lugar" required>
+                </div>
+
+                <!-- Sección de Justificación (se mostrará si el exceso es injustificado) -->
+                <div id="justificacion-vel-container" style="display: none;">
+                    <div class="form-group">
+                        <label><i class="fas fa-check-circle"></i> ¿El exceso de velocidad fue justificado?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="justificado_vel" value="si"> Sí</label>
+                            <label><input type="radio" name="justificado_vel" value="no" checked> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="motivo_justificacion_vel"><i class="fas fa-exclamation-triangle"></i> Motivo de la Justificación:</label>
+                        <select id="motivo_justificacion_vel" name="motivo_justificacion_vel" disabled>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Emergencia médica">Emergencia médica</option>
+                            <option value="Situación de seguridad">Situación de seguridad</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="button" id="btn-calcular-vel" class="btn-primary">
+                        <i class="fas fa-calculator"></i> Clasificar y Guardar
+                    </button>
+                </div>
+                <div id="resultado-clasificacion-vel" class="result-container"></div>
+            </form>
+        </section>
+        <!-- Agrega esto justo debajo del título de la sección -->
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <i class="fas fa-bolt"></i>
+        <div>
+            <span class="stat-value" id="total-excesos">--</span>
+            <span class="stat-label">Total Excesos</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-user-slash"></i>
+        <div>
+            <span class="stat-value" id="total-infractores">--</span>
+            <span class="stat-label">Conductores Críticos</span>
+        </div>
+    </div>
+</div>
+
+        <!-- Sección Lista de Excesos de Velocidad -->
+        <section id="section-registros-vel" class="section-hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-list"></i>
+                    Lista de Excesos de Velocidad
+                </h2>
+                <div class="section-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-registros-vel" placeholder="Buscar en excesos...">
+                    </div>
+                    <button type="button" id="btn-cargar-registros-vel" class="btn-primary">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                </div>
+            </div>
+            <div id="tabla-registros-vel-container" class="tabla-registros-wrapper">
+                <div class="empty-state">
+                    <i class="fas fa-table"></i>
+                    <h3>No hay datos cargados</h3>
+                    <p>Haz clic en "Actualizar" para cargar los excesos de velocidad</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Advertencias Conductores (Excesos) -->
+        <section id="section-informe-adv-vel" class="section-hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Advertencias Conductores (Excesos)
+                </h2>
+                <div class="section-actions">
+                    <button type="button" id="btn-cargar-informe-adv-vel" class="btn-primary">
+                        <i class="fas fa-exclamation-circle"></i> Generar Informe
+                    </button>
+                </div>
+            </div>
+            <div id="tabla-informe-adv-vel" class="tabla-registros-wrapper">
+                <div class="empty-state">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Informe de advertencias</h3>
+                    <p>Haz clic en "Generar Informe" para ver las advertencias por excesos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Conductores a Descargos (Excesos) -->
+        <section id="section-informe-desc-vel" class="section-hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt"></i>
+                    Conductores a Descargos (Excesos)
+                </h2>
+                <div class="section-actions">
+                    <button type="button" id="btn-cargar-informe-desc-vel" class="btn-primary">
+                        <i class="fas fa-file-pdf"></i> Generar Informe
+                    </button>
+                </div>
+            </div>
+            <div id="tabla-informe-desc-vel" class="tabla-registros-wrapper">
+                <div class="empty-state">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Informe de descargos</h3>
+                    <p>Haz clic en "Generar Informe" para ver los conductores a descargos por excesos</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script> <!-- Enlaza el script principal -->
+</body>
+</html>
